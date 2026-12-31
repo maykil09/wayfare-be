@@ -3,9 +3,11 @@
 namespace App\Modules\Trips\Models;
 
 use App\Models\User;
+use App\Modules\Albums\Models\Album;
 use App\Modules\Invitations\Models\TripInvitation;
 use App\Modules\Itinerary\Models\ItineraryDay;
 use App\Modules\Itinerary\Models\ItineraryItem;
+use App\Modules\Media\Models\MediaItem;
 use App\Modules\Membership\Enums\TripRole;
 use App\Modules\Membership\Models\TripMember;
 use App\Modules\Places\Models\TripPlace;
@@ -73,6 +75,16 @@ class Trip extends Model
     public function itineraryItems(): HasManyThrough
     {
         return $this->hasManyThrough(ItineraryItem::class, ItineraryDay::class);
+    }
+
+    public function albums(): HasMany
+    {
+        return $this->hasMany(Album::class);
+    }
+
+    public function mediaItems(): HasManyThrough
+    {
+        return $this->hasManyThrough(MediaItem::class, Album::class);
     }
 
     /**

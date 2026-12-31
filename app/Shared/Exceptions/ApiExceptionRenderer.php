@@ -113,7 +113,7 @@ class ApiExceptionRenderer
             403 => ErrorCode::Unauthorized,
             404 => ErrorCode::NotFound,
             419 => ErrorCode::CsrfMismatch,
-            422 => ErrorCode::ValidationError,
+            413, 422 => ErrorCode::ValidationError,
             429 => ErrorCode::TooManyRequests,
             default => ErrorCode::ServerError,
         };

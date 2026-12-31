@@ -5,7 +5,7 @@ services:
     image: nginx:1.27-alpine
     restart: unless-stopped
     ports:
-      - "${APP_PORT:-80}:80"
+      - "${APP_PORT:-8000}:80"
     volumes:
       - .:/var/www/html:ro
       - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
@@ -90,7 +90,8 @@ services:
       args:
         APP_ENV: local
     restart: unless-stopped
-    command: ["php", "artisan", "queue:work", "redis", "--sleep=1", "--tries=3", "--timeout=90"]
+    # Media jobs run after everything else, and need extra memory to decode large photos.
+    command: ["php", "-d", "memory_limit=512M", "artisan", "queue:work", "redis", "--queue=default,media", "--memory=384", "--sleep=1", "--tries=3", "--timeout=90"]
     working_dir: /var/www/html
     env_file:
       - .env

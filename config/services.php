@@ -19,6 +19,10 @@ return [
         'language' => env('PHOTON_LANGUAGE', 'en'),
     ],
 
+    'osrm' => [
+        'base_url' => env('OSRM_BASE_URL', 'https://router.project-osrm.org'),
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],

@@ -21,3 +21,5 @@ wayfare-be-plan.md
 README.md
 AGENTS.md
 CLAUDE.md
+storage/app/private/*
+storage/app/public/*

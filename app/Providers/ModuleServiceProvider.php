@@ -16,7 +16,7 @@ class ModuleServiceProvider extends ServiceProvider
         }
 
         // Reject malformed ids at the router; PostgreSQL would raise an error for them.
-        foreach (['trip', 'member', 'invitation', 'tripPlace', 'itineraryDay', 'itineraryItem'] as $parameter) {
+        foreach (['trip', 'member', 'invitation', 'tripPlace', 'itineraryDay', 'itineraryItem', 'album', 'mediaItem'] as $parameter) {
             Route::pattern($parameter, '[0-9]{1,18}');
         }
 

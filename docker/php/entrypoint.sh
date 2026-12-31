@@ -12,7 +12,8 @@ mkdir -p \
 chmod -R ug+rwx storage bootstrap/cache 2>/dev/null || true
 
 if [ ! -e public/storage ] && [ ! -L public/storage ]; then
-    ln -s ../storage/app/public public/storage
+    # Workers run as www-data, which cannot write here, and they do not need the link.
+    ln -s ../storage/app/public public/storage 2>/dev/null || true
 fi
 
 if [ -n "${DB_HOST}" ] && [ "${SKIP_DB_WAIT}" != "true" ]; then

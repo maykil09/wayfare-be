@@ -12,11 +12,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         libpng-dev \
         libjpeg62-turbo-dev \
         libfreetype6-dev \
+        libwebp-dev \
+        ffmpeg \
         libicu-dev \
         libonig-dev \
         libexif-dev \
         $PHPIZE_DEPS \
-    && docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
     && docker-php-ext-install -j"$(nproc)" \
         pdo_pgsql \
         pgsql \
@@ -48,7 +50,7 @@ RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist --no-in
 COPY . .
 
 RUN composer dump-autoload --optimize --no-dev --no-scripts --no-interaction \
-    && mkdir -p storage/app/public \
+    && mkdir -p storage/app/public storage/app/private \
     && ln -sfn ../storage/app/public public/storage \
     && chmod +x /usr/local/bin/entrypoint.sh \
     && chown -R www-data:www-data storage bootstrap/cache \

@@ -1,7 +1,8 @@
 <?php
 
+use App\Modules\Maps\Http\Controllers\ItineraryDayRouteController;
 use Illuminate\Support\Facades\Route;
 
-Route::prefix('routes')->middleware('auth:sanctum')->group(function (): void {
-    // Phase 8: route calculation endpoints.
-});
+Route::get('trips/{trip}/itinerary/days/{itineraryDay}/route', ItineraryDayRouteController::class)
+    ->middleware(['auth:sanctum', 'account.active', 'throttle:routes'])
+    ->scopeBindings();

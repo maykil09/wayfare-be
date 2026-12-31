@@ -6,7 +6,7 @@ services:
     image: wayfare-be-nginx
     restart: always
     ports:
-      - "${APP_PORT:-80}:80"
+      - "${APP_PORT:-8000}:80"
     volumes: !override
       - ./docker/nginx/default.prod.conf:/etc/nginx/conf.d/default.conf:ro
       - uploads:/var/www/html/storage/app/public:ro
@@ -22,6 +22,7 @@ services:
     restart: always
     volumes: !override
       - uploads:/var/www/html/storage/app/public
+      - private_files:/var/www/html/storage/app/private
     environment:
       APP_ENV: production
       APP_DEBUG: "false"
@@ -41,6 +42,8 @@ services:
     ports: !override []
 
   queue:
+    # Same user as PHP-FPM, so each can read and delete files the other created.
+    user: www-data
     build:
       context: .
       dockerfile: Dockerfile
@@ -48,11 +51,14 @@ services:
     restart: always
     volumes: !override
       - uploads:/var/www/html/storage/app/public
+      - private_files:/var/www/html/storage/app/private
     environment:
       APP_ENV: production
       APP_DEBUG: "false"
 
   scheduler:
+    # Same user as PHP-FPM, so each can read and delete files the other created.
+    user: www-data
     build:
       context: .
       dockerfile: Dockerfile
@@ -60,6 +66,7 @@ services:
     restart: always
     volumes: !override
       - uploads:/var/www/html/storage/app/public
+      - private_files:/var/www/html/storage/app/private
     environment:
       APP_ENV: production
       APP_DEBUG: "false"
@@ -67,3 +74,5 @@ services:
 volumes:
   # Uploaded files: shared with nginx and kept across deployments.
   uploads:
+  # Trip photos and videos. Deliberately not mounted in nginx: Laravel checks access first.
+  private_files:
